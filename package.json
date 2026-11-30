@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "workshop": "node scripts/fetch-workshop.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

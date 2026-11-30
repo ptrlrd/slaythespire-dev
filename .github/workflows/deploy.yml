@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
 
 permissions:
   contents: read
@@ -25,6 +27,10 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Refresh Steam Workshop charts
+        run: node scripts/fetch-workshop.mjs
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
       - run: npx astro check
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
