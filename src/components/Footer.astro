@@ -1,96 +1,91 @@
 ---
 import { SUGGEST_URL, url } from "../lib/labels";
 const year = new Date().getFullYear();
+const links: [string, string][] = [
+  ["Projects", url("projects/")],
+  ["What it takes", url("guide/")],
+  ["Approaches", url("approaches/")],
+  ["Papers", url("papers/")],
+  ["Datasets", url("datasets/")],
+  ["Modding", url("modding/")],
+  ["Workshop", url("workshop/")],
+  ["Wikis", url("wikis/")],
+  ["Suggest a project", SUGGEST_URL],
+  ["Write an entry", url("contribute/")],
+  ["Report a broken link", "https://github.com/ptrlrd/slaythespire-dev/issues"],
+  ["Discord", "https://discord.gg/TtX9wV6Nkh"],
+  ["GitHub", "https://github.com/ptrlrd/slaythespire-dev"],
+];
 ---
 <footer>
-  <div class="foot">
-    <div class="wrap cols">
-      <div>
-        <p class="name">Slay the Spire <b>Dev</b></p>
-        <p>A community index of bots, agents, simulators and tools for Slay the Spire and Slay the Spire 2.</p>
-      </div>
-      <div>
-        <p class="h">Browse</p>
-        <a href={url("projects/")}>Projects</a>
-        <a href={url("guide/")}>What it takes</a>
-        <a href={url("approaches/")}>Approaches</a>
-        <a href={url("papers/")}>Papers</a>
-        <a href={url("datasets/")}>Datasets</a>
-        <a href={url("modding/")}>Modding</a>
-        <a href={url("wikis/")}>Wikis</a>
-      </div>
-      <div>
-        <p class="h">Help out</p>
-        <a href={SUGGEST_URL}>Suggest a project</a>
-        <a href={url("contribute/")}>Write an entry</a>
-        <a href="https://github.com/ptrlrd/slaythespire-dev/issues">Report a broken link</a>
-        <a href="https://github.com/ptrlrd/slaythespire-dev">Source on GitHub</a>
-      </div>
-    </div>
-    <p class="wrap legal">
+  <div class="wrap">
+    <nav class="links" aria-label="Footer">
+      {links.map(([label, href]) => <a href={href}>{label}</a>)}
+    </nav>
+    <p class="credit">
+      <a class="wordmark" href={url("")}><span class="gold">Slay the Spire</span> <span>Dev</span></a>
+      is brought to you by <a href="https://spire-codex.com">Spire Codex</a>, the Slay the Spire 2 database and API.
+    </p>
+    <p class="legal">
       Fan-made community resource, not affiliated with or endorsed by Mega Crit. Slay the Spire, Slay the Spire 2 and their
       key art are © Mega Crit, LLC. Project descriptions summarize each project's own documentation; follow the links for the
       authoritative version. © {year}
     </p>
-    <p class="wrap credit">Brought to you by <a href="https://spire-codex.com">Spire Codex</a>, the Slay the Spire 2 database and API.</p>
   </div>
 </footer>
 
 <style>
-  .foot {
-    background: var(--bg-raised);
+  footer {
     border-top: 1px solid var(--border);
-    padding: 40px 0 28px;
+    margin-top: 48px;
+    padding: 28px 0 36px;
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    text-align: center;
   }
-  .cols {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 32px;
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 24px;
+    row-gap: 8px;
   }
-  .cols a {
-    display: block;
-    color: var(--text);
+  .links a {
+    color: var(--muted);
     text-decoration: none;
-    margin-bottom: 6px;
+    transition: color 0.14s;
   }
-  .cols a:hover {
+  .links a:hover {
     color: var(--gold);
-  }
-  .name {
-    color: var(--text);
-    font-weight: 700;
-    font-size: 1.1rem;
-    margin-top: 0;
-  }
-  .name b {
-    color: var(--gold);
-  }
-  .h {
-    color: var(--text-strong);
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-top: 0;
-  }
-  .legal {
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid var(--card);
-    font-size: 0.8rem;
   }
   .credit {
-    margin-top: 10px;
-    font-size: 0.85rem;
-    color: var(--text);
+    margin: 28px auto 0;
+    max-width: 640px;
+    color: var(--text-soft);
   }
   .credit a {
     color: var(--gold);
-    font-weight: 700;
+    font-weight: 600;
+    text-decoration: none;
   }
-  @media (max-width: 700px) {
-    .cols {
-      grid-template-columns: 1fr;
-    }
+  .credit a:hover {
+    text-decoration: underline;
+  }
+  .wordmark {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .credit .wordmark {
+    color: var(--text);
+  }
+  .credit .wordmark .gold {
+    color: var(--gold);
+  }
+  .legal {
+    margin: 12px auto 0;
+    max-width: 760px;
+    font-size: 0.8rem;
   }
 </style>

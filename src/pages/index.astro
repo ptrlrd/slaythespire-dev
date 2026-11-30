@@ -71,7 +71,7 @@ const start = [
 
   <section class="section">
     <div class="wrap">
-      <h2 class="section-title">Start Here</h2>
+      <div class="s-head"><h2>Start here</h2></div>
       <div class="grid start">
         {start.map((s) => (
           <a class="card start-card" href={url(s.href)} style={`--accent:${s.accent}`}>
@@ -114,12 +114,14 @@ const start = [
 
   <section class="section tight">
     <div class="wrap">
-      <h2 class="section-title">Featured Projects</h2>
+      <div class="s-head">
+        <h2>Featured projects</h2>
+        <a class="viewmore" href={url("projects/")}>All {projects.length} projects</a>
+      </div>
       <div class="grid">
         {featured.map((p) => <ProjectCard project={p} />)}
       </div>
       <p class="center actions-row">
-        <a class="btn ghost" href={url("projects/")}>See all {projects.length} projects</a>
         <a class="btn ghost" href={SUGGEST_URL}>Suggest a project</a>
       </p>
     </div>
@@ -127,7 +129,7 @@ const start = [
 
   <section class="section tight">
     <div class="wrap">
-      <h2 class="section-title">By Category</h2>
+      <div class="s-head"><h2>By category</h2></div>
       <div class="cats">
         {Object.entries(CATEGORY).map(([key, c]) => (
           <a
@@ -160,16 +162,15 @@ const start = [
     padding: 64px 0;
   }
   .panel {
-    background: rgba(10, 17, 24, 0.88);
+    background: rgba(10, 17, 24, 0.9);
     border: 1px solid var(--border-strong);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 34px 38px;
     max-width: 560px;
     box-shadow: var(--shadow);
   }
   .panel h1 {
-    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-    color: var(--text);
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
   }
   .panel p {
     font-size: 1.08rem;
@@ -203,11 +204,10 @@ const start = [
   .start-card {
     text-decoration: none;
     color: var(--text-strong);
-    transition: transform 0.15s;
   }
   .start-card:hover {
-    transform: translateY(-4px);
     color: var(--text-strong);
+    border-color: var(--accent);
   }
   .start-card h3 {
     color: var(--accent);
@@ -236,9 +236,9 @@ const start = [
     grid-template-columns: 1.3fr 1fr;
     gap: 32px;
     align-items: center;
-    background: var(--card);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, var(--card)), var(--card));
     border: 1px solid var(--border-strong);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 36px 40px;
   }
   .mod-box h2 {
@@ -260,14 +260,15 @@ const start = [
     gap: 8px;
     padding: 18px 20px;
     border-radius: var(--radius);
-    background: var(--bg-raised);
-    border: 1px solid var(--border);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
     color: var(--text);
     text-decoration: none;
-    transition: transform 0.15s;
+    transition: border-color 0.14s, transform 0.14s;
   }
   .mod-game:hover {
-    transform: translateX(4px);
+    transform: translateY(-2px);
+    border-color: var(--accent);
     color: var(--text-strong);
   }
   .mod-game.sts1 {
@@ -298,12 +299,14 @@ const start = [
     padding: 18px 20px;
     border-radius: var(--radius);
     background: var(--card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     text-decoration: none;
     color: var(--text-strong);
+    transition: border-color 0.14s, transform 0.14s;
   }
   .cat:hover {
-    background: var(--card-hover);
+    border-color: var(--gold);
+    transform: translateY(-2px);
     color: var(--text-strong);
   }
   .n {

@@ -1,3 +1,55 @@
+/* Kreon, the typeface Slay the Spire 2 uses and the Spire Codex site font.
+   The variable face (Google Fonts) covers 300–700; the game-extracted regular
+   and bold come after it so they win exact matches at 400 and 700. */
+@font-face {
+  font-family: "Kreon";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/kreon-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Kreon";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/kreon-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Kreon";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/kreon_regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Kreon";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/kreon_bold.woff2") format("woff2");
+}
+/* Kreon's "…" glyph runs its dots together, so this face swaps in U+2026 only. */
+@font-face {
+  font-family: "Kreon Ellipsis";
+  font-style: normal;
+  font-weight: 100 549;
+  font-display: swap;
+  src: url("/fonts/kreon-ellipsis-regular.woff2") format("woff2");
+  unicode-range: U+2026;
+}
+@font-face {
+  font-family: "Kreon Ellipsis";
+  font-style: normal;
+  font-weight: 550 900;
+  font-display: swap;
+  src: url("/fonts/kreon-ellipsis-bold.woff2") format("woff2");
+  unicode-range: U+2026;
+}
+
+/* Tokens shared with spire-codex.com (same values, shorter names). */
 :root {
   --bg: #0a1118;
   --bg-raised: #0f1920;
@@ -7,14 +59,18 @@
   --border-strong: #2a4555;
   --text: #e0ddd8;
   --text-strong: #f4f2ee;
-  --text-soft: #c4c8cb;
-  --muted: #8a9298;
+  --text-soft: #bfc4ca;
+  --muted: #b1b7be;
   --gold: #e8b830;
   --gold-light: #fbd91e;
+  --gold-tint: rgba(232, 184, 48, 0.12);
   --sts1: #c9331f;
   --sts1-ink: #f26a56;
   --sts2: #45cfd8;
-  --radius: 8px;
+  --font: "Kreon Ellipsis", "Kreon", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 12px;
+  --radius-sm: 8px;
   --shadow: none;
   --max: 1180px;
   color-scheme: dark;
@@ -33,11 +89,28 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text-strong);
-  font-family: "Geist", system-ui, sans-serif;
-  font-weight: 500;
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* The main-menu art, fixed and faint, as a textured ground behind every page.
+   Phones skip it: at 4% it is imperceptible on a small screen. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/art/main-menu-bg.webp") center / cover no-repeat;
+  opacity: 0.04;
+}
+@media (max-width: 640px) {
+  body::before {
+    display: none;
+  }
 }
 
 a {
@@ -47,13 +120,14 @@ a {
 }
 
 a:hover {
-  color: var(--text-strong);
+  color: var(--gold-light);
 }
 
 h1,
 h2,
 h3,
 h4 {
+  color: var(--text-strong);
   font-weight: 700;
   line-height: 1.2;
   margin: 0 0 0.5em;
@@ -80,6 +154,20 @@ img {
   opacity: 1;
 }
 
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-raised);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
 p,
 li,
 dd,
@@ -87,9 +175,16 @@ td {
   text-wrap: pretty;
 }
 
+/* Kreon sets tight below ~14px; a touch of tracking keeps small UI text open. */
+small,
+.meta,
+.tag {
+  letter-spacing: 0.015em;
+}
+
 code {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 0.9em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
   background: rgba(0, 0, 0, 0.25);
   padding: 0.1em 0.35em;
   border-radius: 4px;
@@ -97,8 +192,9 @@ code {
 
 pre {
   background: var(--bg-raised);
+  border: 1px solid var(--border);
   padding: 1rem;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   overflow-x: auto;
 }
 
@@ -113,12 +209,61 @@ pre code {
 }
 
 .section {
-  padding: 72px 0;
+  padding: 64px 0;
+}
+
+/* Section header: title on a rule, with an optional "view all" link at the end. */
+.s-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+}
+
+.s-head h2,
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
 }
 
 .section-title {
-  font-size: clamp(1.5rem, 3vw, 1.9rem);
-  margin-bottom: 1em;
+  margin-bottom: 18px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+}
+
+.viewmore {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.viewmore::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.14s;
+}
+
+.viewmore:hover {
+  color: var(--gold-light);
+}
+
+.viewmore:hover::after {
+  transform: translateX(2px);
 }
 
 .band {
@@ -132,58 +277,75 @@ pre code {
 }
 
 .lede {
-  font-size: clamp(1.25rem, 2.6vw, 2rem);
-  font-weight: 600;
+  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+  font-weight: 400;
   text-align: center;
   max-width: 900px;
   margin: 0 auto;
-  line-height: 1.35;
+  line-height: 1.4;
+  color: var(--text-strong);
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background: var(--gold);
   color: var(--bg);
   font-weight: 600;
+  font-size: 0.95rem;
   text-decoration: none;
-  padding: 0.6em 1.4em;
-  border-radius: 999px;
-  border: 2px solid var(--gold);
-  transition: transform 0.15s, background 0.15s, color 0.15s;
+  padding: 0.6em 1.2em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold);
+  transition: background-color 0.14s, border-color 0.14s, color 0.14s;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  background: var(--gold-light);
+  border-color: var(--gold-light);
   color: var(--bg);
 }
 
 .btn.ghost {
-  background: transparent;
+  background: var(--card);
+  border-color: var(--border-strong);
   color: var(--gold);
 }
 
 .btn.ghost:hover {
-  background: var(--gold);
-  color: var(--bg);
+  background: var(--card);
+  border-color: var(--gold);
+  color: var(--gold-light);
 }
 
 .grid {
   display: grid;
-  gap: 24px;
+  gap: 16px;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 
 .card {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.14s, transform 0.14s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+}
+
+a.card:hover {
+  transform: translateY(-2px);
 }
 
 .card-body {
-  padding: 22px 26px 26px;
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -192,7 +354,8 @@ pre code {
 
 .card h2,
 .card h3 {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
+  font-weight: 600;
   margin: 0;
 }
 
@@ -221,9 +384,9 @@ pre code {
 .tag {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   padding: 0.3em 0.8em;
   border-radius: 999px;
   background: var(--border-strong);
@@ -249,22 +412,34 @@ pre code {
 
 .prose {
   max-width: 640px;
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 .prose h2 {
-  margin-top: 2em;
-  font-size: 1.7rem;
+  margin-top: 2.2em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.5rem;
+  color: var(--gold);
 }
 
 .prose h3 {
   margin-top: 1.6em;
-  font-size: 1.25rem;
-  color: var(--gold);
+  font-size: 1.2rem;
+  color: var(--text-strong);
 }
 
 .prose li + li {
-  margin-top: 0.35em;
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose strong {
+  color: var(--text-strong);
 }
 
 .prose blockquote {
@@ -285,7 +460,7 @@ pre code {
 .prose td {
   text-align: left;
   padding: 0.55em 0.7em;
-  border-bottom: 1px solid var(--card);
+  border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
 
@@ -299,10 +474,11 @@ pre code {
 
 .page-head h1 {
   font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.01em;
 }
 
 .page-head p {
-  color: var(--muted);
+  color: var(--text-soft);
   max-width: 640px;
   font-size: 1.1rem;
 }
