@@ -4,8 +4,11 @@ import { APPROACH, CATEGORY, STATUS, url } from "../lib/labels";
 
 interface Props {
   project: CollectionEntry<"projects">;
+  /** Heading level; h2 when the card sits directly under the page h1. */
+  level?: "h2" | "h3";
 }
-const { project } = Astro.props;
+const { project, level = "h3" } = Astro.props;
+const Heading = level;
 const p = project.data;
 ---
 <article
@@ -20,7 +23,7 @@ const p = project.data;
     <div class="tags">
       {p.games.map((g) => <span class={`tag ${g}`}>{g === "sts1" ? "Slay the Spire" : "Slay the Spire 2"}</span>)}
     </div>
-    <h3><a href={url(`projects/${project.id}/`)}>{p.name}</a></h3>
+    <Heading><a href={url(`projects/${project.id}/`)}>{p.name}</a></Heading>
     <p class="meta">{CATEGORY[p.category].label} · {p.author}{p.language ? ` · ${p.language}` : ""}</p>
     <p class="summary">{p.summary}</p>
     <div class="tags foot">

@@ -11,7 +11,8 @@
   --muted: #8a9298;
   --gold: #e8b830;
   --gold-light: #fbd91e;
-  --sts1: #d53b27;
+  --sts1: #c9331f;
+  --sts1-ink: #f26a56;
   --sts2: #45cfd8;
   --radius: 8px;
   --shadow: none;
@@ -56,10 +57,34 @@ h4 {
   font-weight: 700;
   line-height: 1.2;
   margin: 0 0 0.5em;
+  text-wrap: balance;
 }
 
 img {
   max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+p,
+li,
+dd,
+td {
+  text-wrap: pretty;
 }
 
 code {
@@ -165,16 +190,19 @@ pre code {
   flex: 1;
 }
 
+.card h2,
 .card h3 {
   font-size: 1.3rem;
   margin: 0;
 }
 
+.card h2 a,
 .card h3 a {
   color: var(--text-strong);
   text-decoration: none;
 }
 
+.card h2 a:hover,
 .card h3 a:hover {
   color: var(--gold);
 }
@@ -192,14 +220,14 @@ pre code {
 
 .tag {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   padding: 0.3em 0.8em;
   border-radius: 999px;
   background: var(--border-strong);
-  color: var(--bg-raised);
+  color: var(--text-strong);
   white-space: nowrap;
 }
 
@@ -210,6 +238,7 @@ pre code {
 
 .tag.sts2 {
   background: var(--sts2);
+  color: var(--bg-raised);
 }
 
 .tag.quiet {
@@ -219,7 +248,7 @@ pre code {
 }
 
 .prose {
-  max-width: 760px;
+  max-width: 640px;
   font-size: 1.05rem;
 }
 
@@ -274,7 +303,7 @@ pre code {
 
 .page-head p {
   color: var(--muted);
-  max-width: 720px;
+  max-width: 640px;
   font-size: 1.1rem;
 }
 

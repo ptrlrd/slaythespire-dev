@@ -36,7 +36,7 @@ const jsonLd = {
             {r.data.games.map((g) => <span class={`tag ${g}`}>{GAME_LABEL[g]}</span>)}
             {r.data.approaches.filter((a) => a !== "tooling").map((a) => <span class="tag quiet">{APPROACH[a].short}</span>)}
           </div>
-          <h3><a href={r.data.url}>{r.data.title}</a></h3>
+          <h2><a href={r.data.url}>{r.data.title}</a></h2>
           <p class="meta">{r.data.authors} · {r.data.year}</p>
           <p class="take">{r.data.takeaway}</p>
         </div>
@@ -55,5 +55,6 @@ const jsonLd = {
   .take {
     margin: 0;
     color: var(--text-soft);
+    max-width: 600px;
   }
 </style>

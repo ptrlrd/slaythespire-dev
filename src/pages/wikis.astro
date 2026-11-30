@@ -75,7 +75,7 @@ const jsonLd = {
       <article class="card">
         <div class="card-body">
           <div class="tags">{w.games.map((g) => <span class={`tag ${g}`}>{GAME_LABEL[g]}</span>)}</div>
-          <h3><a href={w.url}>{w.name}</a></h3>
+          <h2><a href={w.url}>{w.name}</a></h2>
           <p class="text">{w.text}</p>
           {w.extra && <a class="extra" href={w.extra[1]}>{w.extra[0]} →</a>}
         </div>
